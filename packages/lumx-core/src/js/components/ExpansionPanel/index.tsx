@@ -156,10 +156,6 @@ export const ExpansionPanel = (props: ExpansionPanelProps) => {
             <header className={element('header')} onClick={toggleOpen}>
                 {dragHandle && <div className={element('header-drag')}>{dragHandle}</div>}
 
-                <div {...headerProps} className={element('header-content')}>
-                    {headerContent}
-                </div>
-
                 <div className={element('header-toggle')}>
                     <IconButton
                         {...toggleButtonProps}
@@ -168,6 +164,10 @@ export const ExpansionPanel = (props: ExpansionPanelProps) => {
                         icon={isOpen ? mdiChevronUp : mdiChevronDown}
                         aria-expanded={isOpen || 'false'}
                     />
+                </div>
+
+                <div {...headerProps} className={element('header-content')}>
+                    {headerContent}
                 </div>
             </header>
 
