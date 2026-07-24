@@ -1,0 +1,10 @@
+{
+    "name": "lumx-argos",
+    "private": true,
+    "type": "module",
+    "description": "Argos visual testing setup, kept out of the yarn workspaces so the root lockfile is untouched.",
+    "dependencies": {
+        "@argos-ci/playwright": "7.3.7",
+        "@playwright/test": "1.58.2"
+    }
+}

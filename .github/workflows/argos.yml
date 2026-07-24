@@ -1,0 +1,43 @@
+name: 'Argos'
+
+on:
+    push:
+        branches: [master]
+    pull_request:
+
+concurrency:
+    group: argos-${{ github.head_ref || github.ref_name }}
+    cancel-in-progress: true
+
+jobs:
+    visual-testing:
+        name: 'Argos visual testing (@lumx/react)'
+        timeout-minutes: 30
+        runs-on: ubuntu-latest
+        permissions:
+            # Argos authenticates with a short-lived OIDC token, so there is no
+            # secret to store for this job.
+            contents: read
+            id-token: write
+        steps:
+            - name: 'Checkout repository'
+              uses: actions/checkout@v6
+              with:
+                  # Argos reads the git history to find the baseline build.
+                  fetch-depth: 0
+
+            - name: 'Setup'
+              uses: ./.github/actions/setup
+              with:
+                  playwright: 'true'
+
+            - name: 'Build @lumx/react storybook'
+              run: yarn build:storybook:react
+
+            - name: 'Install Argos dependencies'
+              # Installed on their own, outside the yarn workspaces, so the root
+              # lockfile stays untouched.
+              run: npm install --prefix argos
+
+            - name: 'Run Argos visual tests'
+              run: ./argos/node_modules/.bin/playwright test -c argos/playwright.config.ts

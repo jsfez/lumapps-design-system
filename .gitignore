@@ -20,3 +20,5 @@ cross-framework-diffs
 /visual-diffs
 .nx/cache
 .nx/workspace-data
+screenshots
+test-results
